@@ -4,13 +4,13 @@
   font-weight:700;
   font-display:swap;
 }
-/* In the xrlab profile only the lowercase i uses the tilted dot. */
+/* Use the tilted dots only on lowercase i and j in bold text. */
 @font-face {
   font-family:"Stack Sans Notch";
   src:url("fonts/stack-sans-notch-latin-700-normal.woff2") format("woff2");
   font-weight:700;
   font-display:swap;
-  unicode-range:U+0069;
+  unicode-range:U+0069-006A;
 }
 * { box-sizing: border-box }
 :root {
@@ -19,7 +19,8 @@
   --gray: #595e66;
   --line: #dfe1e5;
   --space: clamp(44px, 5vw, 72px);
-  font-family: "Helvetica Neue", Helvetica, Arial, "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+  --body-font: "Helvetica Neue", Helvetica, Arial, "Hiragino Sans", "Yu Gothic", Meiryo, sans-serif;
+  font-family:var(--body-font);
   color: var(--ink);
   background: #fff;
   -webkit-text-size-adjust:100%;
@@ -33,6 +34,7 @@ svg { width:1em; height:1em; flex:none; vertical-align:middle }
 img,video { max-width:100%; height:auto; display:block }
 h1,h2,h3,p,figure { margin:0 }
 h1,h2,h3 { font-weight:600 }
+h1,h2,h3,strong,b,.news .date { font-family:"Stack Sans Notch",var(--body-font) }
 h1,h2 { text-wrap:balance }
 h3:lang(ja),p:lang(ja) { word-break:auto-phrase; overflow-wrap:anywhere }
 p[lang=ja] span,.authors strong { white-space:nowrap }
@@ -63,10 +65,11 @@ nav a[aria-current]::after { content:""; position:absolute; inset:auto 0 3px; he
 .byline { gap:18px; flex-wrap:wrap; row-gap:6px }
 .byline strong { font-size:1.32rem; font-weight:600; letter-spacing:.105em; white-space:nowrap }
 .byline span { font-weight:500; display:flex; align-items:center; gap:7px; letter-spacing:.02em; font-size:1rem }
+.byline span:lang(ja) { word-break:keep-all }
 .byline span::before { content:''; width:1px; height:1.1em; margin-right:11px; background:#bfc1c5 }
 .portrait { grid-area:portrait; width:94%; border-radius:50%; justify-self:center }
 .intro { grid-area:intro; align-self:start; padding-top:26px }
-.intro p a { text-decoration:underline; text-decoration-color:#bfc1c5 }
+.intro p a,.profile p a { text-decoration:underline; text-decoration-color:#bfc1c5 }
 .intro p { word-break:normal; max-width:39em; color:#303338; font-size:1.025rem; text-wrap:pretty }
 html:lang(en) .intro p { font-size:1.18rem; max-width:32em }
 .social,.links { gap:25px; font-size:.96rem; font-weight:500; flex-wrap:wrap; row-gap:0 }
@@ -92,11 +95,17 @@ html:lang(en) .intro p { font-size:1.18rem; max-width:32em }
 .description p { color:#373a40; text-wrap:pretty }
 .description .more { margin-top:18px }
 .meta,.date { color:var(--gray); font-size:.88rem; font-weight:500; font-variant-numeric:tabular-nums; letter-spacing:.045em; line-height:1.7 }
+.news .date { font-weight:700 }
 .block { display:grid; grid-template-columns:28% minmax(0,1fr); gap:5%; padding:44px 0 56px }
 .block h2 { font-size:clamp(1.3rem,2.1vw,1.8rem); letter-spacing:-.024em }
 .block p,.ref p { color:var(--gray); font-size:.96rem; margin-top:.32rem; line-height:1.75 }
+.profile .portrait { grid-area:auto; width:min(85%,222px); justify-self:start }
+.profile h2 span { font-size:.7em; margin-left:.55em; letter-spacing:0; color:var(--gray); white-space:nowrap }
+.profile p+p { color:#303338; margin-top:1em; font-size:1rem }
+.profile .social { margin-top:14px }
 .entry { display:grid; grid-template-columns:27% minmax(0,1fr); gap:2% }
 .entry+.entry { margin-top:28px }
+.entry h3 { text-wrap:balance }
 .endlink { padding-block:42px }
 footer { padding:24px 0; color:var(--gray) }
 footer .social,footer small { font-size:.88rem }
@@ -173,6 +182,8 @@ figcaption { margin-top:12px; font-size:.9rem; line-height:1.7; color:var(--gray
   .section-title { padding:21px 0 16px }
   .block { padding:32px 0 36px }
   .block h2 { margin-bottom:23px; font-size:1.48rem }
+  .profile .portrait { width:clamp(96px,28vw,150px); margin-bottom:22px }
+  .profile h2 { margin-bottom:8px }
   .entry+.entry { margin-top:20px }
   .date { display:block; margin-bottom:4px }
   .ref h3 { font-size:1.11rem }
@@ -190,7 +201,7 @@ figcaption { margin-top:12px; font-size:.9rem; line-height:1.7; color:var(--gray
   header { gap:2px; padding:9px 0; border-bottom:1px solid var(--line) }
   .language { font-size:.81rem; margin-right:-9px }
   .language a { min-width:36px }
-  nav { gap:clamp(10px,3.6vw,20px); font-size:clamp(.81rem,3.7vw,1rem) }
+  nav { gap:clamp(9px,3vw,18px); font-size:clamp(.8rem,3.55vw,1rem) }
   nav a[aria-current]::after { bottom:3px }
   .portrait { width:100% }
   .hero h1 { font-size:8.6vw }
@@ -201,6 +212,10 @@ figcaption { margin-top:12px; font-size:.9rem; line-height:1.7; color:var(--gray
   .external svg:last-child { margin-left:4px }
 }
 @media(max-width:365px) {
+  nav { gap:9px; font-size:.78rem }
+  .language a { min-width:31px }
+  .language { margin-right:-5px }
+  .profile .social { gap:0 10px }
   .endlink { display:block }
   footer .social { gap:12px }
   footer .social, footer small { font-size:.8rem }
