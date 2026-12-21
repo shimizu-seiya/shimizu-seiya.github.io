@@ -99,17 +99,19 @@ footer .social,footer small { font-size:.88rem }
 .paper-head .links { margin:-9px 0; gap:18px }
 .paper-head .links a,.paper-head .meta { font-size:.86rem }
 .paper h3 { margin:4px 0; font-size:1.07rem; line-height:1.5 }
-.paper .locator { white-space:nowrap }
+.locator { white-space:nowrap }
 .block .paper p { margin-top:3px; line-height:1.55; font-size:.91rem; letter-spacing:.008em }
-.ref+.ref { border-top:1px solid var(--line); padding-top:30px; margin-top:28px }
 .ref h3 { margin:6px 0 10px; font-size:1.23rem }
 .authors strong { color:var(--ink) }
 .links { margin-top:9px; color:var(--blue) }
 .links .more svg { width:1.12em }
 .story { max-width:815px; margin:32px auto var(--space) }
-.story h1 { margin:18px 0 24px }
+.story h1 { margin:18px 0 12px }
 .story h2 { font-size:clamp(1.35rem,2.6vw,2rem); margin:64px 0 20px; line-height:1.4 }
-.story .lead { font-size:1.12rem }
+.story .subtitle { font-size:clamp(1.05rem,2vw,1.28rem); font-weight:500; line-height:1.55; text-wrap:pretty }
+.story .credits { margin-top:16px; font-size:.95rem; line-height:1.8; color:var(--gray) }
+.story .links { row-gap:0 }
+.story .overview { margin-top:22px }
 .back svg { rotate:180deg }
 .main-image { display:block; margin:40px auto; max-width:640px; cursor:zoom-in }
 figure { margin:32px auto; text-align:center }
@@ -165,7 +167,7 @@ figcaption { margin-top:12px; font-size:.9rem; line-height:1.7; color:var(--gray
   .paper h3 { font-size:1rem }
   .paper+.paper { padding-top:15px; margin-top:15px }
   .story { margin-top:12px }
-  .story .lead { font-size:1rem }
+  .story .credits { font-size:.88rem }
   .main-image,figure { margin:22px auto }
   .story h2 { margin:40px 0 16px; letter-spacing:-.02em }
   .more,.social,.links { font-size:.9rem }
@@ -192,18 +194,6 @@ figcaption { margin-top:12px; font-size:.9rem; line-height:1.7; color:var(--gray
   footer .social, footer small { font-size:.8rem }
 }
 @media(prefers-reduced-motion:reduce) { * { transition:none!important } }
-
-.movie { position:relative }
-.play {
-  position:absolute; inset:0; padding:0; width:100%; height:100%;
-  background:transparent; cursor:pointer; border:0
-}
-.play svg {
-  position:absolute; bottom:10px; right:10px; width:44px; height:44px;
-  padding:11px; border-radius:50%; background:var(--blue); color:white;
-  box-shadow:0 2px 12px #0002
-}
-.play:hover svg { background:var(--ink) }
 
 .hero { position:relative; isolation:isolate }
 .flow {
