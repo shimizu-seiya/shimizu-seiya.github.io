@@ -75,10 +75,16 @@ html:lang(en) .intro p { font-size:1.18rem; max-width:32em }
 .social svg:first-child:not(:last-child) { margin-right:9px; width:1.22em; height:1.22em }
 .social a > svg:last-child { color:var(--gray) }
 .section-title,footer { justify-content:space-between; gap:12px }
-.section-title,footer,.block { border-top:1px solid var(--line) }
+.section-title,footer,.block,.news { border-top:1px solid var(--line) }
 .section-title { padding:32px 0 28px }
 .more { gap:.65em; color:var(--blue); font-size:.94rem; line-height:1.4; font-weight:500; letter-spacing:.01em }
 .more svg { width:1.35em; height:1.35em; transition:transform .2s }
+.news { display:grid; grid-template-columns:33% 1fr; align-items:baseline; padding:34px 0 38px }
+.news ul { list-style:none; padding:0; margin:0 }
+.news li { display:grid; grid-template-columns:6.5rem 1fr; align-items:baseline }
+.news li+li { margin-top:12px }
+.news p { font-size:.96rem; line-height:1.75; letter-spacing:.008em }
+.news a { text-decoration:underline; text-decoration-color:#bfc1c5 }
 .feature { display:grid; grid-template-columns:48% 1fr; gap:6%; align-items:center; margin-bottom:var(--space) }
 .cover { overflow:hidden; border-radius:5px }
 .teaser { width:100%; transition:transform .4s ease }
@@ -133,6 +139,7 @@ figcaption { margin-top:12px; font-size:.9rem; line-height:1.7; color:var(--gray
   .byline span { font-size:.91rem }
   .byline span::before { display:none }
   .block { grid-template-columns:24% minmax(0,1fr) }
+  .news { grid-template-columns:29% 1fr }
   .entry { display:block }
   .feature { gap:4% }
   .description p { font-size:.93rem }
@@ -153,7 +160,12 @@ figcaption { margin-top:12px; font-size:.9rem; line-height:1.7; color:var(--gray
   .intro p,html:lang(en) .intro p { font-size:1rem; max-width:none }
   .intro .social { margin-top:10px }
   h1 { font-size:clamp(2.3rem,9vw,3.6rem); margin:32px 0 }
-  .feature,.block { display:block }
+  .feature,.block,.news { display:block }
+  .news { padding:26px 0 30px }
+  .news h2 { margin-bottom:20px }
+  .news li { grid-template-columns:5rem 1fr }
+  .news p { font-size:.91rem }
+  .news .date { font-size:.8rem }
   .description { margin-top:22px }
   .description h2 { margin:6px 0 12px }
   .description p,.block p { font-size:.96rem }
@@ -195,7 +207,8 @@ figcaption { margin-top:12px; font-size:.9rem; line-height:1.7; color:var(--gray
 }
 @media(prefers-reduced-motion:reduce) { * { transition:none!important } }
 
-.hero { position:relative; isolation:isolate }
+.page-title { display:flow-root }
+.hero,.page-title { position:relative; isolation:isolate }
 .flow {
   position:absolute;
   z-index:-1;
@@ -211,4 +224,5 @@ figcaption { margin-top:12px; font-size:.9rem; line-height:1.7; color:var(--gray
 @media(max-width:740px) {
   .flow { opacity:.52; height:90%; top:-5%; filter:blur(1.1px) }
 }
+.page-title .flow { top:0; height:100% }
 @media print, (forced-colors:active) { .flow { display:none } }
