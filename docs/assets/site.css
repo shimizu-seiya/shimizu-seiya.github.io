@@ -104,7 +104,8 @@ html:lang(en) .intro p { font-size:1.18rem; max-width:32em }
 .profile h2 { font-size:1.75rem }
 .profile h2 span { display:block; margin-top:6px; font-size:1.05rem; letter-spacing:0; color:var(--gray) }
 .profile p { margin-top:16px; font-size:.94rem; letter-spacing:0; word-break:keep-all; text-wrap:balance }
-.profile .social { margin-top:10px; gap:0 19px; font-size:.9rem }
+.profile .social { display:grid; grid-template-columns:max-content max-content; margin-top:10px; gap:0 19px; font-size:.9rem }
+.profile .orcid { grid-column:1/-1; justify-self:start; font-variant-numeric:tabular-nums }
 .cv-body h2 { font-size:1.45rem; line-height:1.35 }
 .cv-body ol { margin:20px 0 0; padding:0; list-style:none }
 .cv-body ol li { display:grid; grid-template-columns:clamp(9.5rem,14vw,12rem) minmax(0,1fr); align-items:baseline }
