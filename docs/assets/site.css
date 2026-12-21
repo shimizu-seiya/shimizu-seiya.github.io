@@ -99,10 +99,21 @@ html:lang(en) .intro p { font-size:1.18rem; max-width:32em }
 .block { display:grid; grid-template-columns:28% minmax(0,1fr); gap:5%; padding:44px 0 56px }
 .block h2 { font-size:clamp(1.3rem,2.1vw,1.8rem); letter-spacing:-.024em }
 .block p,.ref p { color:var(--gray); font-size:.96rem; margin-top:.32rem; line-height:1.75 }
-.profile .portrait { grid-area:auto; width:min(85%,222px); justify-self:start }
-.profile h2 span { font-size:.7em; margin-left:.55em; letter-spacing:0; color:var(--gray); white-space:nowrap }
-.profile p+p { color:#303338; margin-top:1em; font-size:1rem }
-.profile .social { margin-top:14px }
+.cv { display:grid; grid-template-columns:minmax(275px,29%) minmax(0,1fr); gap:6%; padding:40px 0 var(--space); border-top:1px solid var(--line) }
+.profile .portrait { width:132px; margin-bottom:22px; justify-self:start }
+.profile h2 { font-size:1.75rem }
+.profile h2 span { display:block; margin-top:6px; font-size:1.05rem; letter-spacing:0; color:var(--gray) }
+.profile p { margin-top:16px; font-size:.94rem; letter-spacing:0; word-break:keep-all; text-wrap:balance }
+.profile .social { margin-top:10px; gap:0 19px; font-size:.9rem }
+.cv-body h2 { font-size:1.45rem; line-height:1.35 }
+.cv-body section+section { margin-top:32px; border-top:1px solid var(--line); padding-top:28px }
+.cv-body ol,.cv-body ul { margin:20px 0 0; padding:0; list-style:none }
+.cv-body ol li { display:grid; grid-template-columns:clamp(9.5rem,14vw,12rem) minmax(0,1fr); align-items:baseline }
+.cv-body ol li+li { margin-top:23px }
+.cv-body h3 { font-size:1.02rem; text-wrap:balance }
+.cv-body p { margin-top:3px; color:var(--gray); font-size:.94rem; line-height:1.65; letter-spacing:0 }
+.cv-body ul { line-height:1.85; margin-top:12px; text-wrap:pretty }
+.cv-body ul:lang(ja) { word-break:keep-all; overflow-wrap:anywhere }
 .entry { display:grid; grid-template-columns:27% minmax(0,1fr); gap:2% }
 .entry+.entry { margin-top:28px }
 .entry h3 { text-wrap:balance }
@@ -148,6 +159,9 @@ figcaption { margin-top:12px; font-size:.9rem; line-height:1.7; color:var(--gray
   .byline span { font-size:.91rem }
   .byline span::before { display:none }
   .block { grid-template-columns:24% minmax(0,1fr) }
+  .cv { gap:4% }
+  .cv-body ol li { display:block }
+  .cv-body .date { display:block; margin-bottom:4px }
   .news { grid-template-columns:29% 1fr }
   .entry { display:block }
   .feature { gap:4% }
@@ -182,8 +196,19 @@ figcaption { margin-top:12px; font-size:.9rem; line-height:1.7; color:var(--gray
   .section-title { padding:21px 0 16px }
   .block { padding:32px 0 36px }
   .block h2 { margin-bottom:23px; font-size:1.48rem }
-  .profile .portrait { width:clamp(96px,28vw,150px); margin-bottom:22px }
-  .profile h2 { margin-bottom:8px }
+  .cv { display:block; padding:26px 0 32px }
+  .profile { display:grid; grid-template-columns:1fr auto; align-items:center; column-gap:12px }
+  .profile .portrait { grid-column:2; grid-row:1; width:clamp(72px,21vw,96px); margin:0 }
+  .profile h2 { grid-column:1; grid-row:1; font-size:1.45rem }
+  .profile p,.profile .social { grid-column:1/-1 }
+  .profile .social { margin:4px 0 14px }
+  .cv-body section,.cv-body section+section { border-top:1px solid var(--line); padding-top:24px; margin-top:0 }
+  .cv-body section+section { margin-top:25px }
+  .cv-body h2 { font-size:1.22rem }
+  .cv-body ol { margin-top:16px }
+  .cv-body ol li+li { margin-top:16px }
+  .cv-body h3,.cv-body ul { font-size:.96rem }
+  .cv-body p { font-size:.9rem }
   .entry+.entry { margin-top:20px }
   .date { display:block; margin-bottom:4px }
   .ref h3 { font-size:1.11rem }
