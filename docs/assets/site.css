@@ -1,11 +1,4 @@
-/* Inline the only glyphs used before first paint. Sources and OFL licenses: fonts/.
-   pyftsubset <source.woff2> --flavor=woff2 --text="Seiya Shimizu" (Text) or --text="ij" (Notch). */
-@font-face {
-  font-family:"Stack Sans Text";
-  src:url("data:font/woff2;base64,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") format("woff2");
-  font-weight:700;
-  font-display:block;
-}
+/* Stack Sans Notch, subset to "ij" for first paint. Source and OFL license: fonts/. */
 /* Use the tilted dots only on lowercase i and j in bold text. */
 @font-face {
   font-family:"Stack Sans Notch";
@@ -64,7 +57,13 @@ nav a[aria-current]::after { content:""; position:absolute; inset:auto 0 3px; he
   align-items:center
 }
 .identity { grid-area:name; align-self:end }
-.hero h1 { font-family:"Stack Sans Notch","Stack Sans Text",sans-serif; font-weight:700; margin:0 0 19px; font-size:clamp(3rem,6.45vw,5.4rem); line-height:1.05; letter-spacing:-.03em }
+.hero h1 {
+  display:flex; align-items:center; height:1.05em; margin:0 0 19px;
+  font-size:clamp(3rem,6.45vw,5.4rem)
+}
+/* VectorCraft artwork uses 200 units per em. Retain the first S's side bearing. */
+.hero h1 svg { display:block; margin-left:.05em; height:.995em; width:auto; max-width:calc(100% - .05em) }
+.hero h1 span { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%); white-space:nowrap }
 .byline { gap:18px; flex-wrap:wrap; row-gap:6px }
 .byline strong { font-size:1.32rem; font-weight:600; letter-spacing:.105em; white-space:nowrap }
 .byline > span { font-weight:500; display:flex; align-items:center; gap:7px; letter-spacing:.02em; font-size:1rem }
