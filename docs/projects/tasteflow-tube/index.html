@@ -8,30 +8,69 @@
 <link rel="canonical" href="https://shimizu-seiya.github.io/projects/tasteflow-tube/">
 <link rel="alternate" hreflang="ja" href="https://shimizu-seiya.github.io/projects/tasteflow-tube/">
 <link rel="alternate" hreflang="en" href="https://shimizu-seiya.github.io/en/projects/tasteflow-tube/">
+<script>// Inlined in <head> to set the theme and language before first paint.
+(() => {
+  const root = document.documentElement
+  const params = new URLSearchParams(location.search)
+  const forced = params.get('lang')
+  let preferred, theme
+  try {
+    if (forced === 'auto') localStorage.removeItem('seiya.lang')
+    if (forced === 'ja' || forced === 'en') localStorage.setItem('seiya.lang', forced)
+    preferred = localStorage.getItem('seiya.lang')
+    theme = localStorage.getItem('seiya.theme')
+  } catch {}
+  root.dataset.theme = ['light','dark'].includes(theme) ? theme : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+  if (location.protocol === 'file:' || window !== window.top) return
+  // A direct /en/ URL always works. Japanese URLs are the default entry points.
+  if (root.lang === 'en' && !['ja','auto'].includes(forced)) return
+  let lang = ['ja','en'].includes(forced) ? forced : preferred
+  if (!lang) {
+    let zone
+    try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone } catch {}
+    if (zone && zone.includes('/')) lang = zone === 'Asia/Tokyo' ? 'ja' : 'en'
+    else {
+      const locale = navigator.languages?.[0] || navigator.language || ''
+      try {
+        const region = new Intl.Locale(locale).region
+        if (region) lang = region === 'JP' ? 'ja' : 'en'
+      } catch {}
+      lang ||= /^ja\b/i.test(locale) ? 'ja' : 'en'
+    }
+  }
+  if (lang !== root.lang) {
+    const next = new URL(document.querySelector('link[hreflang="'+lang+'"]').href)
+    next.search = location.search
+    if (preferred === lang || forced === 'auto') next.searchParams.delete('lang')
+    next.hash = location.hash
+    location.replace(next.pathname + next.search + next.hash)
+  }
+})()
+</script>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="../../assets/site.css">
 </head>
 <body>
 <header>
 <nav aria-label="メイン"><a href="../../">Home</a><a href="../../about/">About</a><a href="../../projects/" aria-current="page">Projects</a><a href="../../publications/">Publications</a></nav>
-<div class="language"><a href="../../projects/tasteflow-tube/" lang="ja" hreflang="ja" aria-current="true">JA</a><span>/</span><a href="../../en/projects/tasteflow-tube/" lang="en" hreflang="en" >EN</a></div></header>
+<div class="language"><a href="../../projects/tasteflow-tube/" lang="ja" hreflang="ja" aria-current="true">JA</a><span>/</span><a href="../../en/projects/tasteflow-tube/" lang="en" hreflang="en" >EN</a><button class="theme" type="button" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path class="moon" d="M20.8 14A9 9 0 0 1 10 3.2 9 9 0 1 0 20.8 14Z"/><g class="sun"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.4 1.4m11.2 11.2L19 19M5 19l1.4-1.4M17.6 6.4 19 5"/></g></g></svg></button></div></header>
 <main><article class="story">
       <a class="back more" href="../../projects/"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>Projects</a>
       <h1>TasteFlow Tube</h1>
-      <p class="subtitle">空気層による味溶液のセグメント化を用いた時系列液体味覚提示</p>
-      <p class="credits" lang="ja"><span>清水 聖也</span>, <span>森田 崇文</span>, <span>上堀 まい</span>, <span>伊藤 雄一</span>, <span>岩井 大輔</span>, <span>雨坂 宇宙</span></p>
-      <div class="links"><a class="external" href="https://www.wiss.org/WISS2026Proceedings/data/paper/019.pdf">WISS 2026 PDF<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" fill="none" stroke="currentColor" stroke-width="2"/></svg></a><a class="external" href="https://www.wiss.org/WISS2026/award.html">Dentsu Lab Tokyo賞（企業賞）<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></div>
-      <p class="overview">味の異なる液体を空気の層で区切り、一本のチューブから口に届けます。ひと口の中で、味の順序や間隔を変えられます。</p>
+      <p class="subtitle"><span class="pair"><span lang="ja">空気層による味溶液のセグメント化を用いた時系列液体味覚提示</span><span aria-hidden="true" inert lang="en">Presenting tastes over time using liquid segments separated by air</span></span></p>
+      <p class="credits" lang="ja"><span class="pair"><span lang="ja"><strong>清水 聖也</strong>, <span>森田 崇文</span>, <span>上堀 まい</span>, <span>伊藤 雄一</span>, <span>岩井 大輔</span>, <span>雨坂 宇宙</span></span><span aria-hidden="true" inert lang="en"><strong>清水 聖也</strong>, <span>森田 崇文</span>, <span>上堀 まい</span>, <span>伊藤 雄一</span>, <span>岩井 大輔</span>, <span>雨坂 宇宙</span></span></span></p>
+      <div class="links"><a class="external" href="https://www.wiss.org/WISS2026Proceedings/data/paper/019.pdf">WISS 2026 PDF<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" fill="none" stroke="currentColor" stroke-width="2"/></svg></a><a class="external" href="https://www.wiss.org/WISS2026/award.html"><span class="pair"><span lang="ja">Dentsu Lab Tokyo賞（企業賞）</span><span aria-hidden="true" inert lang="en">Dentsu Lab Tokyo Award (Sponsor Award)</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></div>
+      <p class="overview"><span class="pair"><span lang="ja">味の異なる液体を空気の層で区切り、一本のチューブから口に届けます。ひと口の中で、味の順序や間隔を変えられます。</span><span aria-hidden="true" inert lang="en">TasteFlow Tube delivers flavored liquids through a single tube. Air gaps separate the liquids, letting us control the order and timing of tastes within a single sip.</span></span></p>
       <a class="main-image" href="../../assets/wiss.webp"><img class="teaser" src="../../assets/wiss.webp" width="1600" height="1200" alt="混合液と、空気層で区切った2種類の液体を比較したWISS 2026のティザー図"></a>
       <figure>
       <video autoplay muted loop playsinline controls width="2400" height="964" aria-label="混合提示（上）と時系列提示（下）での味の強さの変化（模式図）" poster="../../assets/concept.webp" src="../../assets/concept.mp4"></video>
-      <figcaption>混合提示（上）と時系列提示（下）での味の強さの変化（模式図）</figcaption></figure>
+      <figcaption><span class="pair"><span lang="ja">混合提示（上）と時系列提示（下）での味の強さの変化（模式図）</span><span aria-hidden="true" inert lang="en">A mixture (top) and a sequence (bottom). The curves illustrate perceived taste intensity over time.</span></span></figcaption></figure>
       <figure>
       <video autoplay muted loop playsinline controls width="1630" height="1000" aria-label="5基本味の溶液、洗浄水、空気の流路" poster="../../assets/device.webp" src="../../assets/device.mp4"></video>
-      <figcaption>5基本味の溶液、洗浄水、空気の流路</figcaption></figure>
+      <figcaption><span class="pair"><span lang="ja">5基本味の溶液、洗浄水、空気の流路</span><span aria-hidden="true" inert lang="en">Flow paths for the five taste solutions, rinse water and air.</span></span></figcaption></figure>
       <figure><img src="../../assets/tasteflow.webp" alt="容器とポンプから透明なチューブが伸びる装置"><figcaption>TasteFlow Tube · WISS 2026</figcaption></figure>
       <h2>関連発表</h2>
-      <div class="ref"><h3>TasteFlow Tube: 単一チューブ内の味溶液カプセルによる味の時間変化提示デバイスの提案</h3><p lang="ja"><span>清水 聖也</span>, <span>雨坂 宇宙</span>, <span>森田 崇文</span>, <span>岩井 大輔</span></p><div class="links"><a class="external" href="https://www.wiss.org/WISS2025Proceedings/data/demo/1-C14.pdf">WISS 2025 PDF<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></div></div>
+      <div class="ref"><h3><span class="pair"><span lang="ja">TasteFlow Tube: 単一チューブ内の味溶液カプセルによる味の時間変化提示デバイスの提案</span><span aria-hidden="true" inert lang="en">TasteFlow Tube: A device for varying taste over time using liquid capsules in a single tube</span></span></h3><p lang="ja"><span class="pair"><span lang="ja"><strong>清水 聖也</strong>, <span>雨坂 宇宙</span>, <span>森田 崇文</span>, <span>岩井 大輔</span></span><span aria-hidden="true" inert lang="en"><strong>清水 聖也</strong>, <span>雨坂 宇宙</span>, <span>森田 崇文</span>, <span>岩井 大輔</span></span></span></p><div class="links"><a class="external" href="https://www.wiss.org/WISS2025Proceedings/data/demo/1-C14.pdf">WISS 2025 PDF<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></div></div>
       <a class="more" href="../../publications/">業績一覧<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16m-7-7 7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.7"/></svg></a>
       </article></main>
 <footer><small>© Seiya Shimizu</small><div class="social"><a class="external" href="https://www.linkedin.com/in/seiya-shimizu-364188451/">LinkedIn<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" fill="none" stroke="currentColor" stroke-width="2"/></svg></a><a class="external" href="https://x.com/ss_pentane">X<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19 19 5M6 5h13v13" fill="none" stroke="currentColor" stroke-width="2"/></svg></a></div></footer>
