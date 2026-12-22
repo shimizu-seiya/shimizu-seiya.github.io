@@ -2,14 +2,29 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; script-src 'self' 'sha256-hI6PJgj8AQxad06ZhYYXCzi36T25TVxoODzKNdwRvbo='; style-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self' data:; connect-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; script-src 'self' 'sha256-LrlnNv4j8hCGedNHeEqMzvna/mUwxoTGs4GDSPRisbY='; style-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self' data:; connect-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TasteFlow Tube — Seiya Shimizu</title>
+<title>TasteFlow Tube – A Taste Interface for a Single Sip | Seiya Shimizu</title>
 <meta name="description" content="TasteFlow Tube delivers flavored liquids through a single tube. Air gaps separate the liquids, letting us control the order and timing of tastes within a single sip.">
 <link rel="canonical" href="https://shimizu-seiya.github.io/en/projects/tasteflow-tube/">
 <link rel="alternate" hreflang="ja" href="https://shimizu-seiya.github.io/projects/tasteflow-tube/">
 <link rel="alternate" hreflang="en" href="https://shimizu-seiya.github.io/en/projects/tasteflow-tube/">
+<meta property="og:site_name" content="Seiya Shimizu">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://shimizu-seiya.github.io/en/projects/tasteflow-tube/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:title" content="TasteFlow Tube – A Taste Interface for a Single Sip | Seiya Shimizu">
+<meta property="og:description" content="TasteFlow Tube delivers flavored liquids through a single tube. Air gaps separate the liquids, letting us control the order and timing of tastes within a single sip.">
+<meta property="og:image" content="https://shimizu-seiya.github.io/assets/wiss.webp">
+<meta property="og:image:alt" content="TasteFlow Tube research illustration">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="TasteFlow Tube – A Taste Interface for a Single Sip | Seiya Shimizu">
+<meta name="twitter:description" content="TasteFlow Tube delivers flavored liquids through a single tube. Air gaps separate the liquids, letting us control the order and timing of tastes within a single sip.">
+<meta name="twitter:image" content="https://shimizu-seiya.github.io/assets/wiss.webp">
+<meta name="twitter:image:alt" content="TasteFlow Tube research illustration">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":"https://shimizu-seiya.github.io/en/projects/tasteflow-tube/#page","url":"https://shimizu-seiya.github.io/en/projects/tasteflow-tube/","name":"TasteFlow Tube – A Taste Interface for a Single Sip | Seiya Shimizu","description":"TasteFlow Tube delivers flavored liquids through a single tube. Air gaps separate the liquids, letting us control the order and timing of tastes within a single sip.","inLanguage":"en","isPartOf":{"@id":"https://shimizu-seiya.github.io/#website"},"image":"https://shimizu-seiya.github.io/assets/wiss.webp","citation":[{"@type":"ScholarlyArticle","@id":"https://shimizu-seiya.github.io/en/publications/#wiss26","name":"TasteFlow Tube: 空気層による味溶液のセグメント化を用いた時系列液体味覚提示","url":"https://www.wiss.org/WISS2026Proceedings/data/paper/019.pdf","inLanguage":"ja","datePublished":"2026","author":[{"@type":"Person","name":"清水 聖也","@id":"https://shimizu-seiya.github.io/#person"},{"@type":"Person","name":"森田 崇文"},{"@type":"Person","name":"上堀 まい"},{"@type":"Person","name":"伊藤 雄一"},{"@type":"Person","name":"岩井 大輔"},{"@type":"Person","name":"雨坂 宇宙"}],"isPartOf":{"@type":"CreativeWork","name":"第34回インタラクティブシステムとソフトウェアに関するワークショップ（WISS 2026）予稿集, pp. 141–148, 2026."}},{"@type":"ScholarlyArticle","@id":"https://shimizu-seiya.github.io/en/publications/#wiss25","name":"TasteFlow Tube: 単一チューブ内の味溶液カプセルによる味の時間変化提示デバイスの提案","url":"https://www.wiss.org/WISS2025Proceedings/data/demo/1-C14.pdf","inLanguage":"ja","datePublished":"2025","author":[{"@type":"Person","name":"清水 聖也","@id":"https://shimizu-seiya.github.io/#person"},{"@type":"Person","name":"雨坂 宇宙"},{"@type":"Person","name":"森田 崇文"},{"@type":"Person","name":"岩井 大輔"}],"isPartOf":{"@type":"CreativeWork","name":"第33回インタラクティブシステムとソフトウェアに関するワークショップ（WISS 2025）予稿集, デモ発表, 1-C14, 2025."}}],"breadcrumb":{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://shimizu-seiya.github.io/en/"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://shimizu-seiya.github.io/en/projects/"},{"@type":"ListItem","position":3,"name":"TasteFlow Tube","item":"https://shimizu-seiya.github.io/en/projects/tasteflow-tube/"}]}}]}</script>
 <script>// Inlined in <head> to set the theme and language before first paint.
 (() => {
   const root = document.documentElement
@@ -27,6 +42,8 @@
   // A direct /en/ URL always works. Japanese URLs are the default entry points.
   if (root.lang === 'en' && !['ja','auto'].includes(forced)) return
   let lang = ['ja','en'].includes(forced) ? forced : preferred
+  // Fresh visitors can open either language URL regardless of their time zone.
+  if (!lang && forced !== 'auto') return
   if (!lang) {
     let zone
     try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone } catch {}

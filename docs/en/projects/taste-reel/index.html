@@ -2,15 +2,15 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; script-src 'self' 'sha256-hI6PJgj8AQxad06ZhYYXCzi36T25TVxoODzKNdwRvbo='; style-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self' data:; connect-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; script-src 'self' 'sha256-LrlnNv4j8hCGedNHeEqMzvna/mUwxoTGs4GDSPRisbY='; style-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self' data:; connect-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TASTE REEL — Seiya Shimizu</title>
 <meta name="description" content="TASTE REEL lets you edit how flavors change over a single sip. Arrange flavors on a timeline and press play. A tube delivers each liquid in the order and for the duration you set.">
-<meta name="robots" content="noindex">
 <link rel="canonical" href="https://shimizu-seiya.github.io/en/projects/taste-reel/">
 <link rel="alternate" hreflang="ja" href="https://shimizu-seiya.github.io/projects/taste-reel/">
 <link rel="alternate" hreflang="en" href="https://shimizu-seiya.github.io/en/projects/taste-reel/">
+<meta name="robots" content="noindex">
 <script>// Inlined in <head> to set the theme and language before first paint.
 (() => {
   const root = document.documentElement
@@ -28,6 +28,8 @@
   // A direct /en/ URL always works. Japanese URLs are the default entry points.
   if (root.lang === 'en' && !['ja','auto'].includes(forced)) return
   let lang = ['ja','en'].includes(forced) ? forced : preferred
+  // Fresh visitors can open either language URL regardless of their time zone.
+  if (!lang && forced !== 'auto') return
   if (!lang) {
     let zone
     try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone } catch {}

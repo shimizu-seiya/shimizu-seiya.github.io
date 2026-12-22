@@ -2,14 +2,29 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; script-src 'self' 'sha256-hI6PJgj8AQxad06ZhYYXCzi36T25TVxoODzKNdwRvbo='; style-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self' data:; connect-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'; script-src 'self' 'sha256-LrlnNv4j8hCGedNHeEqMzvna/mUwxoTGs4GDSPRisbY='; style-src 'self'; img-src 'self' data:; media-src 'self'; font-src 'self' data:; connect-src 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Seiya Shimizu — 清水 聖也</title>
-<meta name="description" content="School of Engineering Science, The University of Osaka — I study human–computer interaction (HCI) in the XR Group (Iwai Lab).">
+<title>Seiya Shimizu – HCI at The University of Osaka</title>
+<meta name="description" content="Seiya Shimizu, School of Engineering Science, The University of Osaka. I study human–computer interaction (HCI) in the XR Group (Iwai Lab).">
 <link rel="canonical" href="https://shimizu-seiya.github.io/en/">
 <link rel="alternate" hreflang="ja" href="https://shimizu-seiya.github.io/">
 <link rel="alternate" hreflang="en" href="https://shimizu-seiya.github.io/en/">
+<meta property="og:site_name" content="Seiya Shimizu">
+<meta property="og:type" content="profile">
+<meta property="og:url" content="https://shimizu-seiya.github.io/en/">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ja_JP">
+<meta property="og:title" content="Seiya Shimizu – HCI at The University of Osaka">
+<meta property="og:description" content="Seiya Shimizu, School of Engineering Science, The University of Osaka. I study human–computer interaction (HCI) in the XR Group (Iwai Lab).">
+<meta property="og:image" content="https://shimizu-seiya.github.io/assets/seiya.webp">
+<meta property="og:image:alt" content="Seiya Shimizu">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Seiya Shimizu – HCI at The University of Osaka">
+<meta name="twitter:description" content="Seiya Shimizu, School of Engineering Science, The University of Osaka. I study human–computer interaction (HCI) in the XR Group (Iwai Lab).">
+<meta name="twitter:image" content="https://shimizu-seiya.github.io/assets/seiya.webp">
+<meta name="twitter:image:alt" content="Seiya Shimizu">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ProfilePage","@id":"https://shimizu-seiya.github.io/en/#page","url":"https://shimizu-seiya.github.io/en/","name":"Seiya Shimizu – HCI at The University of Osaka","description":"Seiya Shimizu, School of Engineering Science, The University of Osaka. I study human–computer interaction (HCI) in the XR Group (Iwai Lab).","inLanguage":"en","isPartOf":{"@id":"https://shimizu-seiya.github.io/#website"},"mainEntity":{"@type":"Person","@id":"https://shimizu-seiya.github.io/#person","name":"Seiya Shimizu","alternateName":["清水 聖也","清水聖也"],"url":"https://shimizu-seiya.github.io/","image":"https://shimizu-seiya.github.io/assets/seiya.webp","affiliation":{"@type":"Organization","name":"XR Group (Iwai Lab)","url":"https://www.xr.sys.es.osaka-u.ac.jp/","parentOrganization":{"@type":"CollegeOrUniversity","name":"School of Engineering Science, The University of Osaka"}},"knowsAbout":["Human–Computer Interaction","Taste interfaces"],"sameAs":["https://orcid.org/0009-0005-7411-3993","https://www.linkedin.com/in/seiya-shimizu-364188451/","https://x.com/ss_pentane"]}},{"@type":"WebSite","@id":"https://shimizu-seiya.github.io/#website","url":"https://shimizu-seiya.github.io/","name":"Seiya Shimizu","alternateName":["清水聖也","清水 聖也"],"inLanguage":["ja","en"],"author":{"@id":"https://shimizu-seiya.github.io/#person"}}]}</script>
 <script>// Inlined in <head> to set the theme and language before first paint.
 (() => {
   const root = document.documentElement
@@ -27,6 +42,8 @@
   // A direct /en/ URL always works. Japanese URLs are the default entry points.
   if (root.lang === 'en' && !['ja','auto'].includes(forced)) return
   let lang = ['ja','en'].includes(forced) ? forced : preferred
+  // Fresh visitors can open either language URL regardless of their time zone.
+  if (!lang && forced !== 'auto') return
   if (!lang) {
     let zone
     try { zone = Intl.DateTimeFormat().resolvedOptions().timeZone } catch {}
